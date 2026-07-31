@@ -1,0 +1,157 @@
+# LLM Cost Autopilot - Declarative Routing Policies
+# Defines how requests are routed based on task category, complexity, capabilities, and budgets.
+
+default_policy:
+  fallback_chain:
+    - "gemma3:4b"
+    - "llama3.2"
+    - "phi3:mini"
+    - "qwen2.5:7b-instruct"
+  max_latency_ms: 10000
+  quality_threshold: 0.70
+  allow_escalation: true
+
+task_policies:
+  grammar:
+    preferred_models:
+      Simple: "gemma3:4b"
+      Medium: "gemma3:4b"
+      Hard: "llama3.2"
+      Expert: "qwen2.5:7b-instruct"
+    max_cost_per_m_input: 0.20
+    quality_threshold: 0.65
+    allow_escalation: true
+    description: "Grammar correction and text polishing"
+
+  translation:
+    preferred_models:
+      Simple: "gemma3:4b"
+      Medium: "gemma3:4b"
+      Hard: "qwen2.5:7b-instruct"
+      Expert: "qwen2.5:7b-instruct"
+    max_cost_per_m_input: 0.20
+    quality_threshold: 0.70
+    allow_escalation: true
+    description: "Multi-language translation"
+
+  extraction:
+    preferred_models:
+      Simple: "gemma3:4b"
+      Medium: "llama3.2"
+      Hard: "qwen2.5:7b-instruct"
+      Expert: "qwen2.5:7b-instruct"
+    requires_json_capable: true
+    quality_threshold: 0.75
+    allow_escalation: true
+    description: "Structured data extraction and entity recognition"
+
+  classification:
+    preferred_models:
+      Simple: "gemma3:4b"
+      Medium: "gemma3:4b"
+      Hard: "llama3.2"
+      Expert: "qwen2.5:7b-instruct"
+    quality_threshold: 0.70
+    allow_escalation: true
+    description: "Text categorization and sentiment analysis"
+
+  summarization:
+    preferred_models:
+      Simple: "llama3.2"
+      Medium: "llama3.2"
+      Hard: "qwen2.5:7b-instruct"
+      Expert: "qwen2.5:7b-instruct"
+    quality_threshold: 0.75
+    allow_escalation: true
+    description: "Document and article summarization"
+
+  coding:
+    preferred_models:
+      Simple: "qwen2.5:7b-instruct"
+      Medium: "qwen2.5:7b-instruct"
+      Hard: "qwen2.5:7b-instruct"
+      Expert: "qwen2.5:7b-instruct"
+    requires_tool_capable: true
+    quality_threshold: 0.80
+    allow_escalation: true
+    description: "Software engineering, debugging, and code generation"
+
+  reasoning:
+    preferred_models:
+      Simple: "llama3.2"
+      Medium: "qwen2.5:7b-instruct"
+      Hard: "qwen2.5:7b-instruct"
+      Expert: "qwen2.5:7b-instruct"
+    quality_threshold: 0.80
+    allow_escalation: true
+    description: "Logical deduction, puzzle solving, and multi-step reasoning"
+
+  creative_writing:
+    preferred_models:
+      Simple: "gemma3:4b"
+      Medium: "gemma3:4b"
+      Hard: "llama3.2"
+      Expert: "qwen2.5:7b-instruct"
+    quality_threshold: 0.70
+    allow_escalation: false
+    description: "Storywriting, copywriting, and ideation"
+
+  legal:
+    preferred_models:
+      Simple: "qwen2.5:7b-instruct"
+      Medium: "qwen2.5:7b-instruct"
+      Hard: "qwen2.5:7b-instruct"
+      Expert: "qwen2.5:7b-instruct"
+    quality_threshold: 0.85
+    allow_escalation: true
+    description: "Legal contract analysis, contradictory clause detection, and compliance"
+
+  financial:
+    preferred_models:
+      Simple: "llama3.2"
+      Medium: "qwen2.5:7b-instruct"
+      Hard: "qwen2.5:7b-instruct"
+      Expert: "qwen2.5:7b-instruct"
+    quality_threshold: 0.85
+    allow_escalation: true
+    description: "Financial analysis, quarterly report assessment, and audit checks"
+
+  mathematical:
+    preferred_models:
+      Simple: "llama3.2"
+      Medium: "qwen2.5:7b-instruct"
+      Hard: "qwen2.5:7b-instruct"
+      Expert: "qwen2.5:7b-instruct"
+    quality_threshold: 0.85
+    allow_escalation: true
+    description: "Mathematical problem solving and numerical reasoning"
+
+  conversational:
+    preferred_models:
+      Simple: "gemma3:4b"
+      Medium: "gemma3:4b"
+      Hard: "llama3.2"
+      Expert: "qwen2.5:7b-instruct"
+    quality_threshold: 0.70
+    allow_escalation: false
+    description: "Open-ended chat and Q&A assistance"
+
+  rag:
+    preferred_models:
+      Simple: "llama3.2"
+      Medium: "qwen2.5:7b-instruct"
+      Hard: "qwen2.5:7b-instruct"
+      Expert: "qwen2.5:7b-instruct"
+    quality_threshold: 0.80
+    allow_escalation: true
+    description: "Retrieval-Augmented Generation with context synthesis"
+
+  sql:
+    preferred_models:
+      Simple: "qwen2.5:7b-instruct"
+      Medium: "qwen2.5:7b-instruct"
+      Hard: "qwen2.5:7b-instruct"
+      Expert: "qwen2.5:7b-instruct"
+    quality_threshold: 0.85
+    allow_escalation: true
+    description: "SQL query generation, schema analysis, and database optimization"

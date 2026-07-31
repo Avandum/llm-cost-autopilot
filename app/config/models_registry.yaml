@@ -1,0 +1,79 @@
+# LLM Cost Autopilot - Model Registry Configuration
+# Stores capabilities, performance estimates, and simulated enterprise costs for open-source local models.
+
+models:
+  - name: "gemma3:4b"
+    display_name: "Gemma 3 4B"
+    provider: "ollama"
+    quality_tier: "Tier 1"
+    average_latency_ms: 150
+    average_token_speed_tps: 65.0
+    context_window: 8192
+    estimated_ram_gb: 3.5
+    supports_json: true
+    supports_tool_calling: false
+    supports_vision: false
+    supports_streaming: true
+    input_cost_per_m_tokens: 0.05
+    output_cost_per_m_tokens: 0.10
+    availability: 0.999
+    version: "3.0"
+    max_tokens: 2048
+    description: "Very fast and free lightweight model for grammar, translation, simple chat, and classification."
+
+  - name: "llama3.2"
+    display_name: "Llama 3.2 3B"
+    provider: "ollama"
+    quality_tier: "Tier 2"
+    average_latency_ms: 220
+    average_token_speed_tps: 55.0
+    context_window: 16384
+    estimated_ram_gb: 4.0
+    supports_json: true
+    supports_tool_calling: true
+    supports_vision: false
+    supports_streaming: true
+    input_cost_per_m_tokens: 0.10
+    output_cost_per_m_tokens: 0.20
+    availability: 0.999
+    version: "3.2"
+    max_tokens: 4096
+    description: "Balanced medium-tier model for summarization, RAG, and extraction."
+
+  - name: "phi3:mini"
+    display_name: "Phi-3 Mini 3.8B"
+    provider: "ollama"
+    quality_tier: "Tier 2"
+    average_latency_ms: 200
+    average_token_speed_tps: 58.0
+    context_window: 128000
+    estimated_ram_gb: 3.8
+    supports_json: true
+    supports_tool_calling: false
+    supports_vision: false
+    supports_streaming: true
+    input_cost_per_m_tokens: 0.08
+    output_cost_per_m_tokens: 0.15
+    availability: 0.999
+    version: "3.0"
+    max_tokens: 4096
+    description: "Long-context medium-tier model for document QA and reasoning."
+
+  - name: "qwen2.5:7b-instruct"
+    display_name: "Qwen 2.5 7B Instruct"
+    provider: "ollama"
+    quality_tier: "Tier 3"
+    average_latency_ms: 450
+    average_token_speed_tps: 38.0
+    context_window: 32768
+    estimated_ram_gb: 6.5
+    supports_json: true
+    supports_tool_calling: true
+    supports_vision: false
+    supports_streaming: true
+    input_cost_per_m_tokens: 0.25
+    output_cost_per_m_tokens: 0.50
+    availability: 0.999
+    version: "2.5"
+    max_tokens: 8192
+    description: "High-accuracy open-source model for complex reasoning, coding, legal analysis, and SQL."
